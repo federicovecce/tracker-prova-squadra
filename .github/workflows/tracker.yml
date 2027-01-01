@@ -1,0 +1,47 @@
+name: tracker
+
+# Controlli del tracker (cartella `tracker/capitolo-21/`, capitolo 21 del libro):
+# tipi e test, build, test e2e con Playwright, validazione delle specifiche, conflitti tra change aperte.
+# Parte solo quando cambia il tracker, e a mano da "Actions".
+on:
+  push:
+    branches: ["claude/**", main]
+    paths: ["tracker/capitolo-21/**", ".github/workflows/tracker.yml"]
+  pull_request:
+    paths: ["tracker/capitolo-21/**", ".github/workflows/tracker.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  controlli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tracker/capitolo-21
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tracker/capitolo-21/package-lock.json
+      - name: Versioni
+        run: node --version && npm --version
+      - run: npm ci
+      - name: OpenSpec
+        run: npm install --global @fission-ai/openspec@2.4.1
+      - name: Tipi e test
+        run: npm run check
+      - name: Build
+        run: npm run build
+      - name: Browser per i test e2e
+        run: npx playwright install --with-deps chromium
+      - name: Test e2e
+        run: npm run e2e
+      - name: Specifiche e change
+        run: openspec validate --all --strict
+      - name: Change aperte che toccano lo stesso requisito
+        run: npm run conflitti

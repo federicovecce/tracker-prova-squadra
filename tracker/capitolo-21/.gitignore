@@ -1,0 +1,6 @@
+node_modules/
+dist/
+dati/
+test-results/
+playwright-report/
+blob-report/

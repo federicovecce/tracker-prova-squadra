@@ -1,0 +1,16 @@
+# Prova: un solo proprietario per tutte le parti.
+# GitHub chiede la revisione al proprietario di ogni file toccato da una pull request.
+# L'ultima regola che corrisponde a un file vince.
+
+# Le specifiche e le change sono del responsabile delle specifiche: la spec review è la sua.
+/tracker/capitolo-21/openspec/specs/        @federicovecce
+/tracker/capitolo-21/openspec/changes/      @federicovecce
+/tracker/capitolo-21/openspec/config.yaml   @federicovecce
+/tracker/capitolo-21/openspec/REVISIONE.md  @federicovecce
+
+# Il codice ha i suoi proprietari: chi rivede una change non rivede per forza anche il codice.
+/tracker/capitolo-21/api/src/               @federicovecce
+/tracker/capitolo-21/web/src/               @federicovecce
+
+# La CI la cambia solo chi ne risponde.
+/.github/                                   @federicovecce

@@ -1,0 +1,47 @@
+{
+  "name": "tracker",
+  "version": "0.21.0",
+  "private": true,
+  "description": "Tracker personale di allenamenti: registrare, storico, statistiche, correzioni, filtri e obiettivi",
+  "type": "module",
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "scripts": {
+    "dev": "concurrently --kill-others --names api,web \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node --watch api/src/server.ts",
+    "dev:web": "vite web",
+    "build": "vite build web",
+    "start": "node api/src/server.ts",
+    "db:genera": "drizzle-kit generate",
+    "typecheck": "tsc -p api && tsc -p web && tsc -p scripts",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test",
+    "e2e": "playwright test",
+    "conflitti": "node scripts/change-in-conflitto.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.13",
+    "@hono/zod-openapi": "1.6.4",
+    "better-sqlite3": "13.2.0",
+    "drizzle-orm": "0.45.4",
+    "hono": "5.0.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/better-sqlite3": "9.6.0",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "concurrently": "10.1.0",
+    "drizzle-kit": "0.31.11",
+    "fast-check": "5.0.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,17 @@
+# ESEMPIO: non è attivo. Per attivarlo si copia in `.github/CODEOWNERS` del repository,
+# con i nomi veri (`@nome-utente` o `@organizzazione/squadra`) al posto dei segnaposto.
+# GitHub chiede la revisione al proprietario di ogni file toccato da una pull request.
+# L'ultima regola che corrisponde a un file vince.
+
+# Le specifiche e le change sono del responsabile delle specifiche: la spec review è la sua.
+/tracker/capitolo-21/openspec/specs/        @responsabile-specifiche
+/tracker/capitolo-21/openspec/changes/      @responsabile-specifiche
+/tracker/capitolo-21/openspec/config.yaml   @responsabile-specifiche
+/tracker/capitolo-21/openspec/REVISIONE.md  @responsabile-specifiche
+
+# Il codice ha i suoi proprietari: chi rivede una change non rivede per forza anche il codice.
+/tracker/capitolo-21/api/src/               @responsabile-api
+/tracker/capitolo-21/web/src/               @responsabile-interfaccia
+
+# La CI la cambia solo chi ne risponde.
+/.github/                                   @responsabile-ci
