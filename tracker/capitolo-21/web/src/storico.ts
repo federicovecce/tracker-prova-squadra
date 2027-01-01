@@ -1,3 +1,4 @@
+// Prova della protezione del ramo: questa riga non cambia il comportamento.
 import { api } from "./api.ts";
 
 /** Un allenamento come lo restituisce `GET /api/allenamenti`. */
